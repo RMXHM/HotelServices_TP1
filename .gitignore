@@ -1,0 +1,27 @@
+# Build output
+target/
+*.class
+*.jar
+
+# Profiling / runtime artifacts
+*.jfr
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Local logs and scratch files
+*.log
+nvim.log
+checkstyle_dump.txt
+
+# Maven wrapper cache (keep the wrapper scripts if added later)
+.mvn/wrapper/maven-wrapper.jar
