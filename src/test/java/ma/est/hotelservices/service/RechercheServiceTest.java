@@ -23,6 +23,7 @@ class RechercheServiceTest {
     }
 
     @Test
+    @DisplayName("Seule la chambre sans conflit est retournée")
     void seuleLaChambreSansConflitDoitEtreRetournee() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 4);
@@ -39,6 +40,7 @@ class RechercheServiceTest {
     }
 
     @Test
+    @DisplayName("Un catalogue nul retourne une liste vide")
     void listeDeChambresAbsenteDoitRetournerUneListeVide() {
         Demande demande = new Demande(LocalDate.of(2027, 6, 8),
                 LocalDate.of(2027, 6, 12), 2);
@@ -63,6 +65,20 @@ class RechercheServiceTest {
     }
 
     @Test
+    @DisplayName("Une liste de réservations nulle ne bloque pas la recherche")
+    void reservationsNullesDoiventEtreIgnorees() {
+        Chambre ch101 = new Chambre("CH101", 2);
+        Demande demande = new Demande(LocalDate.of(2027, 6, 8),
+                LocalDate.of(2027, 6, 12), 2);
+
+        List<Chambre> resultat = service.rechercher(List.of(ch101), demande,
+                null, disponibiliteService);
+
+        assertEquals(1, resultat.size());
+        assertEquals("CH101", resultat.get(0).getNumero());
+    }
+
+    @Test
     @DisplayName("convertirCapacite convertit un entier valide")
     void convertirCapaciteValideDoitRetournerEntier() {
         assertEquals(4, service.convertirCapacite("4"));
@@ -72,5 +88,11 @@ class RechercheServiceTest {
     @DisplayName("convertirCapacite retourne 0 si la chaine est invalide")
     void convertirCapaciteInvalideDoitRetournerZero() {
         assertEquals(0, service.convertirCapacite("invalide"));
+    }
+
+    @Test
+    @DisplayName("convertirCapacite retourne 0 si le texte est nul")
+    void convertirCapaciteNulleDoitRetournerZero() {
+        assertEquals(0, service.convertirCapacite(null));
     }
 }

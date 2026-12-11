@@ -11,6 +11,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -36,6 +37,7 @@ class RechercheIntegrationTest {
     }
 
     @Test
+    @DisplayName("La recherche exclut une chambre réservée et filtre par capacité")
     void rechercheExclutChambreReservee_etFiltreParCapacite() {
         Reservation reservation = reservationService.reserver(catalogue.get(0),
                 new Demande(LocalDate.of(2027, 8, 1),
@@ -62,6 +64,7 @@ class RechercheIntegrationTest {
     }
 
     @Test
+    @DisplayName("L'annulation réintègre la chambre dans la recherche")
     void annulationReintegreLaChambreDansLaRecherche() {
         Reservation reservation = reservationService.reserver(catalogue.get(0),
                 new Demande(LocalDate.of(2027, 8, 1),

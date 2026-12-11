@@ -1,5 +1,6 @@
 package ma.est.hotelservices.service;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -10,6 +11,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -26,6 +28,7 @@ class DisponibiliteServiceTest {
     }
 
     @Test
+    @DisplayName("Une chambre nulle est refusée")
     void chambreNulleDoitEtreRefusee() {
         Demande demande = demande(8, 12, 2);
 
@@ -33,11 +36,13 @@ class DisponibiliteServiceTest {
     }
 
     @Test
+    @DisplayName("Une demande nulle est refusée")
     void demandeNulleDoitEtreRefusee() {
         assertFalse(service.disponible(chambre, null, List.of()));
     }
 
     @Test
+    @DisplayName("Une liste de réservations vide laisse la chambre disponible")
     void listeVideDoitRendreLaChambreDisponible() {
         Demande demande = demande(8, 12, 2);
 
@@ -46,6 +51,7 @@ class DisponibiliteServiceTest {
 
     @ParameterizedTest
     @ValueSource(ints = {0, -1, 3})
+    @DisplayName("Une capacité hors bornes est refusée")
     void capaciteInvalideDoitEtreRefusee(int nbPersonnes) {
         Demande demande = demande(8, 12, nbPersonnes);
 
@@ -53,13 +59,18 @@ class DisponibiliteServiceTest {
     }
 
     @Test
+    @DisplayName("Les dates invalides ou nulles sont refusées")
     void datesInvalidesOuNullesDoiventEtreRefusees() {
-        assertFalse(service.disponible(chambre, demande(10, 10, 2), List.of()));
-        assertFalse(service.disponible(chambre, demande(12, 10, 2), List.of()));
-        assertFalse(service.disponible(chambre,
-                new Demande(null, LocalDate.of(2027, 6, 10), 2), List.of()));
-        assertFalse(service.disponible(chambre,
-                new Demande(LocalDate.of(2027, 6, 8), null, 2), List.of()));
+        assertAll(
+                () -> assertFalse(service.disponible(chambre, demande(10, 10, 2),
+                        List.of())),
+                () -> assertFalse(service.disponible(chambre, demande(12, 10, 2),
+                        List.of())),
+                () -> assertFalse(service.disponible(chambre,
+                        new Demande(null, LocalDate.of(2027, 6, 10), 2), List.of())),
+                () -> assertFalse(service.disponible(chambre,
+                        new Demande(LocalDate.of(2027, 6, 8), null, 2), List.of()))
+        );
     }
 
     @ParameterizedTest
@@ -69,6 +80,7 @@ class DisponibiliteServiceTest {
         "8, 12, false",
         "4, 11, false"
     })
+    @DisplayName("Les bornes de séjour respectent l'intervalle semi-ouvert")
     void bornesDeSejourFaceAUneReservationExistante(int jourArrivee,
                                                     int jourDepart,
                                                     boolean attendu) {
@@ -81,6 +93,7 @@ class DisponibiliteServiceTest {
     }
 
     @Test
+    @DisplayName("Une liste de réservations nulle ne provoque pas d'exception")
     void listeReservationsNulleDoitRendreLaChambreDisponibleSansException() {
         Demande demande = demande(8, 12, 2);
 

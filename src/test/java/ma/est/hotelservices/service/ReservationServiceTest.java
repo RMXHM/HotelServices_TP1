@@ -15,6 +15,7 @@ import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import ma.est.hotelservices.modele.StatutReservation;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class ReservationServiceTest {
@@ -31,6 +32,14 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Un collaborateur nul est refusé à la construction")
+    void collaborateurNullDoitEtreRefuseALaConstruction() {
+        assertThrows(NullPointerException.class,
+                () -> new ReservationService(null, notificationService));
+    }
+
+    @Test
+    @DisplayName("Une réservation disponible est confirmée et notifiée")
     void reservationDisponibleDoitEtreConfirmeeEtNotifieeLocalement() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
@@ -47,6 +56,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Une réservation en conflit n'est pas ajoutée")
     void reservationEnConflitNeDoitPasEtreAjoutee() {
         service.reserver(chambre, demande(5, 10, 2), "C01");
 
@@ -58,6 +68,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Un identifiant client vide est refusé")
     void identifiantClientVideDoitEtreRefuse() {
         assertThrows(IllegalArgumentException.class,
                 () -> service.reserver(chambre, demande(5, 10, 2), " "));
@@ -65,6 +76,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Un identifiant client nul est refusé")
     void identifiantClientNullDoitEtreRefuse() {
         assertThrows(IllegalArgumentException.class,
                 () -> service.reserver(chambre, demande(5, 10, 2), null));
@@ -72,6 +84,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Le propriétaire peut consulter sa réservation")
     void proprietaireDoitPouvoirConsulterSaReservation() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
@@ -81,6 +94,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Un autre client ne peut pas consulter la réservation d'un tiers")
     void autreClientNeDoitPasConsulterReservationDunTiers() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
@@ -90,6 +104,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("La réception peut consulter la réservation d'un client")
     void receptionDoitPouvoirConsulterReservationClient() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
@@ -99,6 +114,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Une consultation avec un identifiant inexistant retourne null")
     void consultationIdentifiantInexistantDoitRetournerNull() {
         assertNull(service.consulter("R99", "REC01", true));
 
@@ -107,32 +123,39 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Le propriétaire peut annuler sa réservation")
     void proprietaireDoitPouvoirAnnulerSaReservation() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
         boolean resultat = service.annuler(reservation.getId(), "C01", false);
+        Reservation annulee = service.consulter(reservation.getId(), "C01", false);
 
         assertAll(
                 () -> assertTrue(resultat),
-                () -> assertEquals(StatutReservation.ANNULEE, reservation.getStatut()),
+                () -> assertNotNull(annulee),
+                () -> assertEquals(StatutReservation.ANNULEE, annulee.getStatut()),
                 () -> assertEquals(2, notificationService.getNotifications().size())
         );
     }
 
     @Test
+    @DisplayName("La réception peut annuler la réservation d'un client")
     void receptionDoitPouvoirAnnulerReservationClient() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
         boolean resultat = service.annuler(reservation.getId(), "REC01", true);
+        Reservation annulee = service.consulter(reservation.getId(), "REC01", true);
 
         assertAll(
                 () -> assertTrue(resultat),
-                () -> assertEquals(StatutReservation.ANNULEE, reservation.getStatut()),
+                () -> assertNotNull(annulee),
+                () -> assertEquals(StatutReservation.ANNULEE, annulee.getStatut()),
                 () -> assertEquals(2, notificationService.getNotifications().size())
         );
     }
 
     @Test
+    @DisplayName("Un client ne peut pas annuler la réservation d'un autre")
     void clientNeDoitPasAnnulerLaReservationDunAutreClient() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
 
@@ -144,6 +167,25 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("L'annulation d'une réservation laisse les autres intactes")
+    void annulationNeModifiePasLesAutresReservations() {
+        Reservation premiere = service.reserver(chambre, demande(5, 10, 2), "C01");
+        Reservation seconde = service.reserver(chambre, demande(12, 15, 2), "C02");
+
+        boolean annulee = service.annuler(premiere.getId(), "C01", false);
+
+        assertAll(
+                () -> assertTrue(annulee),
+                () -> assertNotNull(seconde),
+                () -> assertEquals(StatutReservation.ANNULEE,
+                        service.consulter(premiere.getId(), "C01", false).getStatut()),
+                () -> assertEquals(StatutReservation.CONFIRMEE,
+                        service.consulter(seconde.getId(), "C02", false).getStatut())
+        );
+    }
+
+    @Test
+    @DisplayName("Une double annulation est refusée sans nouvelle notification")
     void doubleAnnulationDoitEtreRefuseeSansNouvelleNotification() {
         Reservation reservation = service.reserver(chambre, demande(5, 10, 2), "C01");
         service.annuler(reservation.getId(), "C01", false);
@@ -155,6 +197,7 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("Une annulation avec un identifiant inexistant retourne false")
     void annulationIdentifiantInexistantDoitRetournerFalse() {
         assertFalse(service.annuler("R99", "REC01", true));
         assertEquals(0, notificationService.getNotifications().size());

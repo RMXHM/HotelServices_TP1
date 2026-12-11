@@ -17,6 +17,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -44,6 +45,7 @@ class ReservationServiceTestIsole {
     }
 
     @Test
+    @DisplayName("Une réservation réussie déclenche une notification")
     void reservationReussie_declencheUneNotification() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demande = new Demande(LocalDate.of(2027, 6, 8),
@@ -57,6 +59,7 @@ class ReservationServiceTestIsole {
     }
 
     @Test
+    @DisplayName("Une réservation refusée ne déclenche aucune notification")
     void reservationRefusee_neDeclencheAucuneNotification() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demande = new Demande(LocalDate.of(2027, 6, 8),
@@ -71,6 +74,7 @@ class ReservationServiceTestIsole {
     }
 
     @Test
+    @DisplayName("Une annulation réussie déclenche une notification d'annulation")
     void annulationReussie_declencheNotificationAnnulation() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demande = new Demande(LocalDate.of(2027, 6, 8),
