@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.List;
 import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
@@ -33,6 +34,7 @@ class RechercheServiceTestIsole {
     private final RechercheService service = new RechercheService();
 
     @Test
+    @DisplayName("Seule la chambre acceptée par le mock est retournée")
     void seuleLaChambreSansConflitEstRetournee() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 4);
@@ -50,6 +52,7 @@ class RechercheServiceTestIsole {
     }
 
     @Test
+    @DisplayName("Toutes les chambres sont interrogées quand aucune n'est disponible")
     void aucuneChambreDisponible_verifieAppelsSurToutesLesChambres() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 2);
@@ -70,6 +73,7 @@ class RechercheServiceTestIsole {
     }
 
     @Test
+    @DisplayName("Une demande invalide ne sollicite pas le service de disponibilité")
     void demandeInvalide_neSollicitePasDisponibiliteService() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demande = new Demande(LocalDate.of(2027, 6, 15),

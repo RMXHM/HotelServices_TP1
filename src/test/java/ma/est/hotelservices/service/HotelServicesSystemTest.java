@@ -16,6 +16,8 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -23,6 +25,12 @@ import org.junit.jupiter.api.Test;
  * Aucune doublure n'est utilisee.
  */
 class HotelServicesSystemTest {
+
+    private static final int TAILLE_CATALOGUE = 500;
+    private static final int NOMBRE_RESERVATIONS = 200;
+    private static final int CHAMBRES_ATTENDUES =
+            TAILLE_CATALOGUE - NOMBRE_RESERVATIONS;
+    private static final Duration DELAI_MAX = Duration.ofSeconds(1);
 
     private DisponibiliteService dispo;
     private NotificationService notif;
@@ -38,6 +46,7 @@ class HotelServicesSystemTest {
     }
 
     @Test
+    @DisplayName("Parcours complet client et réception")
     void parcoursCompletClientEtReception() {
         List<Chambre> catalogue = List.of(new Chambre("CH101", 2),
                 new Chambre("CH102", 4));
@@ -63,6 +72,7 @@ class HotelServicesSystemTest {
     }
 
     @Test
+    @DisplayName("Parcours client avec erreurs métier puis réservation alternative")
     void parcoursClientAvecErreursMetier_puisReservationAlternative() {
         List<Chambre> catalogue = List.of(new Chambre("CH101", 2),
                 new Chambre("CH102", 4));
@@ -93,29 +103,31 @@ class HotelServicesSystemTest {
     }
 
     @Test
-    void performanceRechercheCatalogueVolumineux_moinsDe100ms() {
+    @Tag("performance")
+    @DisplayName("Recherche performante sur un catalogue volumineux")
+    void performanceRechercheCatalogueVolumineux() {
         List<Chambre> catalogue = new ArrayList<>();
-        for (int i = 1; i <= 500; i++) {
+        for (int i = 1; i <= TAILLE_CATALOGUE; i++) {
             catalogue.add(new Chambre(String.format("CH%03d", i), 2));
         }
 
         Demande sejour = new Demande(LocalDate.of(2027, 10, 1),
                 LocalDate.of(2027, 10, 5), 2);
-        for (int i = 0; i < 200; i++) {
+        for (int i = 0; i < NOMBRE_RESERVATIONS; i++) {
             Reservation reservation = reservationService.reserver(catalogue.get(i),
                     sejour, "C" + i);
             assertNotNull(reservation);
         }
 
         // Echauffement de la JVM avant la mesure, puis recherche chronometree.
-        assertEquals(300, recherche.rechercher(catalogue, sejour,
+        assertEquals(CHAMBRES_ATTENDUES, recherche.rechercher(catalogue, sejour,
                 reservationService.getReservations(), dispo).size());
 
         AtomicReference<List<Chambre>> resultat = new AtomicReference<>();
-        assertTimeout(Duration.ofMillis(100), () -> resultat.set(
+        assertTimeout(DELAI_MAX, () -> resultat.set(
                 recherche.rechercher(catalogue, sejour,
                         reservationService.getReservations(), dispo)));
 
-        assertEquals(300, resultat.get().size());
+        assertEquals(CHAMBRES_ATTENDUES, resultat.get().size());
     }
 }

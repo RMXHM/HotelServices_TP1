@@ -12,6 +12,7 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -32,6 +33,7 @@ class ReservationIntegrationTest {
     }
 
     @Test
+    @DisplayName("Un conflit entre deux clients bloque la seconde réservation")
     void conflitEntreDeuxClients_bloqueLaSecondeReservation() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demandeC01 = new Demande(LocalDate.of(2027, 7, 10),
@@ -49,6 +51,7 @@ class ReservationIntegrationTest {
     }
 
     @Test
+    @DisplayName("L'annulation libère la chambre pour un autre client")
     void annulationLibereLaChambre_pourUnAutreClient() {
         Chambre ch101 = new Chambre("CH101", 2);
         Demande demandeC01 = new Demande(LocalDate.of(2027, 7, 10),
@@ -73,6 +76,7 @@ class ReservationIntegrationTest {
     }
 
     @Test
+    @DisplayName("La consultation client filtre uniquement ses réservations")
     void consultationClient_filtreUniquementSesReservations() {
         Chambre ch101 = new Chambre("CH101", 2);
         Chambre ch102 = new Chambre("CH102", 2);
