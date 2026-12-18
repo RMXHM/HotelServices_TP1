@@ -18,6 +18,7 @@
         <module name="CyclomaticComplexity">
             <property name="max" value="5"/>
         </module>
+        <module name="SimplifyBooleanReturn"/> 
         <module name="MissingJavadocMethod">
             <property name="scope" value="public"/>
         </module>

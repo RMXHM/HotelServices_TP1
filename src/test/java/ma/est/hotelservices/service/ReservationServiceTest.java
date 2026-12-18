@@ -70,16 +70,18 @@ class ReservationServiceTest {
     @Test
     @DisplayName("Un identifiant client vide est refusé")
     void identifiantClientVideDoitEtreRefuse() {
+        Demande demandeCro1 = demande(5, 10, 2);
         assertThrows(IllegalArgumentException.class,
-                () -> service.reserver(chambre, demande(5, 10, 2), " "));
+                () -> service.reserver(chambre, demandeCro1, " "));
         assertEquals(0, service.getReservations().size());
     }
 
     @Test
     @DisplayName("Un identifiant client nul est refusé")
     void identifiantClientNullDoitEtreRefuse() {
+        Demande demandeCro = demande(5, 10, 2);
         assertThrows(IllegalArgumentException.class,
-                () -> service.reserver(chambre, demande(5, 10, 2), null));
+                () -> service.reserver(chambre, demandeCro, null));
         assertEquals(0, service.getReservations().size());
     }
 
