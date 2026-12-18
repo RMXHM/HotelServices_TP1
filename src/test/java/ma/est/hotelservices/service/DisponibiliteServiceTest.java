@@ -61,15 +61,15 @@ class DisponibiliteServiceTest {
     @Test
     @DisplayName("Les dates invalides ou nulles sont refusées")
     void datesInvalidesOuNullesDoiventEtreRefusees() {
+        Demande demande1 =  demande(10, 10, 2);
+        Demande demande2 = demande(12, 10, 2);
+        Demande demandeOBJ = new Demande(LocalDate.of(2027, 6, 8), null, 2);
         assertAll(
-                () -> assertFalse(service.disponible(chambre, demande(10, 10, 2),
-                        List.of())),
-                () -> assertFalse(service.disponible(chambre, demande(12, 10, 2),
-                        List.of())),
+                () -> assertFalse(service.disponible(chambre, demande1,List.of())),
+                () -> assertFalse(service.disponible(chambre, demande2,List.of())),
                 () -> assertFalse(service.disponible(chambre,
                         new Demande(null, LocalDate.of(2027, 6, 10), 2), List.of())),
-                () -> assertFalse(service.disponible(chambre,
-                        new Demande(LocalDate.of(2027, 6, 8), null, 2), List.of()))
+                () -> assertFalse(service.disponible(chambre,demandeOBJ, List.of()))
         );
     }
 

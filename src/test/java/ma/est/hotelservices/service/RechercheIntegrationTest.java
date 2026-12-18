@@ -42,7 +42,6 @@ class RechercheIntegrationTest {
         Reservation reservation = reservationService.reserver(catalogue.get(0),
                 new Demande(LocalDate.of(2027, 8, 1),
                         LocalDate.of(2027, 8, 5), 2), "C01");
-        assertNotNull(reservation);
 
         Demande demandeDeuxPersonnes = new Demande(LocalDate.of(2027, 8, 2),
                 LocalDate.of(2027, 8, 4), 2);
@@ -55,6 +54,7 @@ class RechercheIntegrationTest {
                 demandeTroisPersonnes, reservationService.getReservations(), dispo);
 
         assertAll(
+                () ->assertNotNull(reservation),
                 () -> assertEquals(2, resultatDeuxPersonnes.size()),
                 () -> assertEquals(List.of("CH102", "CH103"), resultatDeuxPersonnes.stream()
                         .map(Chambre::getNumero).toList()),

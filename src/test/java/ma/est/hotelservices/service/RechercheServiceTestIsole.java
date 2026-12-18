@@ -17,6 +17,7 @@ import ma.est.hotelservices.modele.Demande;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -31,6 +32,7 @@ class RechercheServiceTestIsole {
     @Mock
     private DisponibiliteService mockDispo;
 
+    @InjectMocks
     private final RechercheService service = new RechercheService();
 
     @Test
