@@ -1,6 +1,8 @@
 package ma.est.hotelservices.modele;
 
-/** Une notification simulée, sans envoi vers un service externe. */
+/**
+ * Une notification simulée, sans envoi vers un service externe.
+ */
 public class Notification {
     private final String destinataire;
     private final String message;
@@ -16,12 +18,20 @@ public class Notification {
         this.message = message;
     }
 
-    /** @return le destinataire de la notification */
+    /**
+     * Retourne le destinataire de la notification.
+     *
+     * @return le destinataire de la notification
+     */
     public String getDestinataire() {
         return destinataire;
     }
 
-    /** @return le message de la notification */
+    /**
+     * Retourne le message de la notification.
+     *
+     * @return le message de la notification
+     */
     public String getMessage() {
         return message;
     }

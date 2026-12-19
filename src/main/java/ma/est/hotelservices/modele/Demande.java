@@ -2,7 +2,9 @@ package ma.est.hotelservices.modele;
 
 import java.time.LocalDate;
 
-/** Les informations d'une demande de séjour. */
+/**
+ * Les informations d'une demande de séjour.
+ */
 public class Demande {
     private final LocalDate arrivee;
     private final LocalDate depart;
@@ -22,22 +24,38 @@ public class Demande {
         this.nombrePersonnes = nombrePersonnes;
     }
 
-    /** @return la date d'arrivée, éventuellement nulle */
+    /**
+     * Retourne la date d'arrivée.
+     *
+     * @return la date d'arrivée, éventuellement nulle
+     */
     public LocalDate getArrivee() {
         return arrivee;
     }
 
-    /** @return la date de départ, éventuellement nulle */
+    /**
+     * Retourne la date de départ.
+     *
+     * @return la date de départ, éventuellement nulle
+     */
     public LocalDate getDepart() {
         return depart;
     }
 
-    /** @return le nombre de personnes demandé */
+    /**
+     * Retourne le nombre de personnes demandé.
+     *
+     * @return le nombre de personnes demandé
+     */
     public int getNombrePersonnes() {
         return nombrePersonnes;
     }
 
-    /** Une arrivée doit être strictement antérieure au départ. */
+    /**
+     * Vérifie qu'une date d'arrivée est strictement antérieure au départ.
+     *
+     * @return {@code true} si les dates sont non nulles et valides, {@code false} sinon
+     */
     public boolean datesValides() {
         return arrivee != null && depart != null && arrivee.isBefore(depart);
     }

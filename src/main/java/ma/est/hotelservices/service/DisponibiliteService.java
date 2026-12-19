@@ -5,7 +5,9 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 
-/** Vérifie si une chambre peut accepter une demande. */
+/**
+ * Vérifie si une chambre peut accepter une demande.
+ */
 public class DisponibiliteService {
 
     /**

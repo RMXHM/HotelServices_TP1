@@ -9,7 +9,9 @@ import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 import ma.est.hotelservices.modele.StatutReservation;
 
-/** Gère les réservations dans une liste locale et isolée. */
+/**
+ * Gère les réservations dans une liste locale et isolée.
+ */
 public class ReservationService {
     private final List<Reservation> reservations = new ArrayList<>();
     private final DisponibiliteService disponibiliteService;
@@ -126,7 +128,11 @@ public class ReservationService {
                 .toList();
     }
 
-    /** @return une vue non modifiable de toutes les réservations */
+    /**
+     * Retourne une vue non modifiable de toutes les réservations.
+     *
+     * @return une vue non modifiable de toutes les réservations
+     */
     public List<Reservation> getReservations() {
         return Collections.unmodifiableList(reservations);
     }
