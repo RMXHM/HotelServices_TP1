@@ -5,7 +5,9 @@ import java.util.Collections;
 import java.util.List;
 import ma.est.hotelservices.modele.Notification;
 
-/** Conserve les notifications en mémoire, sans aucun envoi réel. */
+/**
+ * Conserve les notifications en mémoire, sans aucun envoi réel.
+ */
 public class NotificationService {
     private final List<Notification> notifications = new ArrayList<>();
 
@@ -19,7 +21,11 @@ public class NotificationService {
         notifications.add(new Notification(destinataire, message));
     }
 
-    /** @return une vue non modifiable des notifications enregistrées */
+    /**
+     * Retourne une vue non modifiable des notifications enregistrées.
+     *
+     * @return une vue non modifiable des notifications enregistrées
+     */
     public List<Notification> getNotifications() {
         return Collections.unmodifiableList(notifications);
     }

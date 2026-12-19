@@ -10,7 +10,9 @@ import ma.est.hotelservices.modele.Chambre;
 import ma.est.hotelservices.modele.Demande;
 import ma.est.hotelservices.modele.Reservation;
 
-/** Recherche les chambres qui satisfont une demande. */
+/**
+ * Recherche les chambres qui satisfont une demande.
+ */
 public class RechercheService {
     private static final Logger LOGGER =
             Logger.getLogger(RechercheService.class.getName());

@@ -2,7 +2,9 @@ package ma.est.hotelservices.modele;
 
 import java.util.Objects;
 
-/** Une chambre identifiée par son numéro et sa capacité. */
+/**
+ * Une chambre identifiée par son numéro et sa capacité.
+ */
 public class Chambre {
     private final String numero;
     private final int capacite;
@@ -25,12 +27,20 @@ public class Chambre {
         this.capacite = capacite;
     }
 
-    /** @return le numéro de la chambre */
+    /**
+     * Retourne le numéro de la chambre.
+     *
+     * @return le numéro de la chambre
+     */
     public String getNumero() {
         return numero;
     }
 
-    /** @return la capacité maximale de la chambre */
+    /**
+     * Retourne la capacité maximale de la chambre.
+     *
+     * @return la capacité maximale de la chambre
+     */
     public int getCapacite() {
         return capacite;
     }

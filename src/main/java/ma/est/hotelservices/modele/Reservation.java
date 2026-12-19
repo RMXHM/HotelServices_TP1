@@ -3,7 +3,9 @@ package ma.est.hotelservices.modele;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/** Une réservation conservée uniquement en mémoire. */
+/**
+ * Une réservation conservée uniquement en mémoire.
+ */
 public class Reservation {
     private final String id;
     private final String idClient;
@@ -48,32 +50,56 @@ public class Reservation {
         this.statut = Objects.requireNonNull(statut, "Le statut est obligatoire.");
     }
 
-    /** @return l'identifiant de la réservation */
+    /**
+     * Retourne l'identifiant de la réservation.
+     *
+     * @return l'identifiant de la réservation
+     */
     public String getId() {
         return id;
     }
 
-    /** @return l'identifiant du client */
+    /**
+     * Retourne l'identifiant du client.
+     *
+     * @return l'identifiant du client
+     */
     public String getIdClient() {
         return idClient;
     }
 
-    /** @return le numéro de la chambre réservée */
+    /**
+     * Retourne le numéro de la chambre réservée.
+     *
+     * @return le numéro de la chambre réservée
+     */
     public String getNumeroChambre() {
         return numeroChambre;
     }
 
-    /** @return la date d'arrivée */
+    /**
+     * Retourne la date d'arrivée.
+     *
+     * @return la date d'arrivée
+     */
     public LocalDate getArrivee() {
         return arrivee;
     }
 
-    /** @return la date de départ */
+    /**
+     * Retourne la date de départ.
+     *
+     * @return la date de départ
+     */
     public LocalDate getDepart() {
         return depart;
     }
 
-    /** @return le statut courant de la réservation */
+    /**
+     * Retourne le statut courant de la réservation.
+     *
+     * @return le statut courant de la réservation
+     */
     public StatutReservation getStatut() {
         return statut;
     }
